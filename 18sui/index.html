@@ -1,0 +1,952 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>18岁网页版免费电脑_无需下载即开即用_网页版电脑体验平台</title>
+<meta name="description" content="18岁网页版免费电脑，浏览器里即可使用的免费电脑体验入口，免下载免安装，提供云桌面、网页应用与新手教程。">
+<meta name="keywords" content="18岁网页版免费电脑,网页版电脑,免费云电脑,浏览器电脑,在线电脑体验">
+<link rel="canonical" href="https://www.18sui-web-pc.example/">
+<meta property="og:title" content="18岁网页版免费电脑_无需下载即开即用_网页版电脑体验平台">
+<meta property="og:description" content="浏览器里即可打开的免费网页版电脑，免下载免安装，随时体验云桌面与常用网页应用。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<style>
+:root{
+  --brand:#2f4bd8;
+  --brand-dark:#1f33a8;
+  --brand-soft:#e8ecff;
+  --accent:#12b3a4;
+  --accent-soft:#e2f7f4;
+  --ink:#16203a;
+  --ink-2:#3d4863;
+  --ink-3:#6b7590;
+  --line:#dde2f0;
+  --bg:#f6f8fd;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(22,32,58,.08);
+  --shadow-hover:0 18px 44px rgba(31,51,168,.18);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover,a:focus-visible{text-decoration:underline}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+
+/* 顶部进度条 */
+#progress{
+  position:fixed;top:0;left:0;height:3px;width:0;
+  background:linear-gradient(90deg,var(--brand),var(--accent));
+  z-index:120;transition:width .1s linear;
+}
+
+/* 头部 */
+.site-header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(246,248,253,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;padding:.85rem 0}
+.logo{
+  font-size:clamp(1.05rem,2.4vw,1.35rem);
+  font-weight:800;
+  color:var(--brand-dark);
+  letter-spacing:.5px;
+  white-space:nowrap;
+}
+.logo span{color:var(--accent)}
+.nav{margin-left:auto}
+.nav ul{display:flex;gap:.35rem;list-style:none;margin:0;padding:0}
+.nav a{
+  display:block;padding:.45rem .8rem;border-radius:999px;
+  color:var(--ink-2);font-size:.95rem;transition:.25s;
+}
+.nav a:hover,.nav a:focus-visible{background:var(--brand-soft);color:var(--brand-dark);text-decoration:none}
+.nav-toggle{
+  display:none;margin-left:auto;border:1px solid var(--line);background:var(--card);
+  border-radius:12px;padding:.5rem .75rem;font-size:1rem;color:var(--ink);cursor:pointer;
+}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:radial-gradient(1200px 420px at 15% -10%,#dfe6ff 0%,transparent 60%),
+             radial-gradient(900px 400px at 90% 10%,#d9f6f1 0%,transparent 55%),
+             var(--bg);
+  padding:clamp(2.2rem,5vw,4rem) 0 clamp(2rem,4vw,3.2rem);
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,4vw,3rem);align-items:center}
+.hero h1{
+  font-size:clamp(1.7rem,4.6vw,2.9rem);
+  line-height:1.28;margin:.4rem 0 1rem;letter-spacing:.5px;
+}
+.hero h1 em{font-style:normal;color:var(--brand)}
+.eyebrow{
+  display:inline-block;background:var(--accent-soft);color:#0d8076;
+  padding:.28rem .8rem;border-radius:999px;font-size:.82rem;font-weight:700;letter-spacing:.3px;
+}
+.hero p.lead{color:var(--ink-2);font-size:clamp(1rem,2.2vw,1.12rem);margin:0 0 1.5rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.75rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+  padding:.8rem 1.5rem;border-radius:999px;border:0;cursor:pointer;
+  font-size:1rem;font-weight:700;transition:transform .2s,box-shadow .2s,background .2s;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 22px rgba(47,75,216,.28)}
+.btn-primary:hover{background:var(--brand-dark);transform:translateY(-2px);text-decoration:none;color:#fff}
+.btn-ghost{background:#fff;color:var(--brand-dark);border:1px solid var(--line)}
+.btn-ghost:hover{background:var(--brand-soft);transform:translateY(-2px);text-decoration:none}
+.hero-stats{display:flex;flex-wrap:wrap;gap:clamp(.8rem,3vw,2rem);margin-top:1.8rem;padding:0;list-style:none}
+.hero-stats li{min-width:6rem}
+.hero-stats strong{display:block;font-size:clamp(1.2rem,3vw,1.7rem);color:var(--brand-dark)}
+.hero-stats span{font-size:.86rem;color:var(--ink-3)}
+.hero-visual{
+  border-radius:22px;overflow:hidden;box-shadow:var(--shadow);
+  border:6px solid #fff;background:#fff;
+  transition:transform .35s;
+}
+.hero-visual:hover{transform:translateY(-6px) rotate(-.4deg)}
+.hero-visual .bar{
+  display:flex;gap:.4rem;align-items:center;padding:.6rem .8rem;background:#eef1fb;
+}
+.hero-visual .bar i{width:10px;height:10px;border-radius:50%;background:#c3cbe6;display:block}
+.hero-visual .bar em{margin-left:auto;font-style:normal;font-size:.78rem;color:var(--ink-3)}
+
+/* 通用区块 */
+section{padding:clamp(2.2rem,5vw,4rem) 0}
+.section-head{max-width:760px;margin-bottom:clamp(1.2rem,3vw,2rem)}
+.section-head h2{font-size:clamp(1.35rem,3.4vw,2rem);margin:.3rem 0 .6rem;line-height:1.35}
+.section-head p{color:var(--ink-2);margin:0}
+.tag{color:var(--accent);font-weight:700;font-size:.85rem;letter-spacing:1px}
+
+/* 卡片网格 */
+.grid{display:grid;gap:clamp(1rem,2.4vw,1.6rem)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;box-shadow:var(--shadow);transition:transform .28s,box-shadow .28s,border-color .28s;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-hover);border-color:#c7d1f5}
+.card h3{margin:.2rem 0 .5rem;font-size:1.08rem}
+.card p{margin:0;color:var(--ink-2);font-size:.95rem}
+.card .ico{
+  width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+  background:var(--brand-soft);color:var(--brand-dark);font-weight:800;margin-bottom:.8rem;
+}
+
+/* 筛选 */
+.filters{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.4rem;align-items:center}
+.search-box{display:flex;gap:.5rem;flex:1 1 240px;max-width:420px}
+.search-box input{
+  flex:1;padding:.7rem 1rem;border-radius:999px;border:1px solid var(--line);
+  background:#fff;font-size:.95rem;color:var(--ink);
+}
+.search-box input:focus{outline:2px solid var(--brand);outline-offset:1px}
+.chip{
+  padding:.5rem 1rem;border-radius:999px;border:1px solid var(--line);
+  background:#fff;color:var(--ink-2);cursor:pointer;font-size:.92rem;transition:.22s;
+}
+.chip:hover{background:var(--brand-soft);color:var(--brand-dark)}
+.chip[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.empty-hint{color:var(--ink-3);padding:1rem 0;display:none}
+.empty-hint.show{display:block}
+
+/* 应用卡片 */
+.app-card{display:flex;flex-direction:column;gap:.6rem}
+.app-card .meta{display:flex;justify-content:space-between;align-items:center;font-size:.84rem;color:var(--ink-3)}
+.badge{background:var(--accent-soft);color:#0d8076;padding:.16rem .6rem;border-radius:999px;font-weight:700;font-size:.78rem}
+.app-actions{display:flex;gap:.5rem;margin-top:auto;padding-top:.4rem}
+.mini{
+  border:1px solid var(--line);background:#fff;border-radius:10px;padding:.42rem .7rem;
+  font-size:.86rem;color:var(--ink-2);cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:.3rem;
+}
+.mini:hover{background:var(--brand-soft);color:var(--brand-dark)}
+.mini.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.like-count{font-variant-numeric:tabular-nums}
+
+/* 特色横条 */
+.feature-band{
+  background:linear-gradient(135deg,#1f33a8,#2f4bd8 55%,#12b3a4);
+  color:#fff;border-radius:24px;padding:clamp(1.6rem,4vw,2.8rem);
+  display:grid;grid-template-columns:1.2fr .8fr;gap:1.5rem;align-items:center;
+}
+.feature-band h2{color:#fff;margin:.2rem 0 .7rem;font-size:clamp(1.3rem,3.2vw,1.9rem)}
+.feature-band p{color:#e4e9ff;margin:0 0 .9rem}
+.feature-band ul{margin:0;padding-left:1.1rem;color:#e9edff;font-size:.96rem}
+.feature-band ul li{margin-bottom:.35rem}
+
+/* 时间线 */
+.timeline{list-style:none;margin:0;padding:0;border-left:2px solid var(--line);}
+.timeline li{position:relative;padding:0 0 1.5rem 1.6rem}
+.timeline li::before{
+  content:"";position:absolute;left:-8px;top:.5rem;width:14px;height:14px;border-radius:50%;
+  background:var(--brand);border:3px solid #fff;box-shadow:0 0 0 2px var(--brand-soft);
+}
+.timeline h3{margin:.1rem 0 .3rem;font-size:1.02rem}
+.timeline time{font-size:.82rem;color:var(--accent);font-weight:700}
+.timeline p{margin:0;color:var(--ink-2);font-size:.94rem}
+
+/* FAQ */
+.faq-item{
+  background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:.75rem;overflow:hidden;
+}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;cursor:pointer;
+  padding:1rem 1.2rem;font-size:1rem;font-weight:700;color:var(--ink);
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q:hover{background:var(--brand-soft)}
+.faq-q i{font-style:normal;color:var(--brand);transition:transform .25s;font-size:1.1rem}
+.faq-item.open .faq-q i{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .32s ease;padding:0 1.2rem;color:var(--ink-2);font-size:.95rem}
+.faq-item.open .faq-a{max-height:420px;padding-bottom:1.1rem}
+
+/* 评论 */
+.comment-form{display:grid;gap:.7rem;margin-bottom:1.2rem}
+.comment-form input,.comment-form textarea{
+  width:100%;padding:.75rem 1rem;border-radius:12px;border:1px solid var(--line);
+  font-family:inherit;font-size:.95rem;color:var(--ink);background:#fff;
+}
+.comment-form textarea{min-height:96px;resize:vertical}
+.comment-list{list-style:none;margin:0;padding:0;display:grid;gap:.8rem}
+.comment-list li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem}
+.comment-list .who{font-weight:700;font-size:.93rem}
+.comment-list .when{color:var(--ink-3);font-size:.8rem;margin-left:.5rem}
+.comment-list p{margin:.4rem 0 0;color:var(--ink-2);font-size:.94rem}
+.comment-toggle{margin-top:.9rem}
+
+/* CTA */
+.cta{
+  background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);
+  padding:clamp(1.6rem,4vw,2.6rem);text-align:center;
+}
+.cta h2{margin:.2rem 0 .7rem;font-size:clamp(1.3rem,3.2vw,1.9rem)}
+.cta p{color:var(--ink-2);max-width:640px;margin:0 auto 1.4rem}
+.cta-actions{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center}
+
+/* 页脚 */
+footer{background:#111a33;color:#c8d0e6;padding:clamp(2rem,4vw,3rem) 0 1.5rem;margin-top:clamp(2rem,4vw,3rem)}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.6rem}
+footer h3{color:#fff;font-size:1rem;margin:0 0 .8rem}
+footer p{font-size:.9rem;color:#9aa5c4;margin:0 0 .8rem}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{margin-bottom:.45rem}
+footer a{color:#c8d0e6;font-size:.92rem}
+footer a:hover{color:#fff}
+.copy{border-top:1px solid rgba(255,255,255,.12);margin-top:1.6rem;padding-top:1rem;font-size:.82rem;color:#7f8ab0;text-align:center}
+
+/* 悬浮工具 */
+.float-btn{
+  position:fixed;right:1.1rem;bottom:1.4rem;z-index:110;
+  width:48px;height:48px;border-radius:50%;border:0;cursor:pointer;
+  background:var(--brand);color:#fff;font-size:1.15rem;box-shadow:0 10px 24px rgba(47,75,216,.35);
+  opacity:0;pointer-events:none;transition:.3s;
+}
+.float-btn.show{opacity:1;pointer-events:auto}
+.float-btn:hover{background:var(--brand-dark)}
+
+/* Toast & modal */
+#toast{
+  position:fixed;left:50%;bottom:2.2rem;transform:translate(-50%,20px);
+  background:#16203a;color:#fff;padding:.7rem 1.3rem;border-radius:999px;
+  font-size:.9rem;opacity:0;pointer-events:none;transition:.3s;z-index:140;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(17,26,51,.55);display:none;
+  align-items:center;justify-content:center;padding:1rem;z-index:150;
+}
+.modal-mask.show{display:flex}
+.modal{
+  background:#fff;border-radius:20px;max-width:520px;width:100%;padding:1.6rem;
+  box-shadow:0 24px 60px rgba(17,26,51,.35);max-height:86vh;overflow:auto;
+}
+.modal h3{margin:.2rem 0 .8rem}
+.modal p{color:var(--ink-2);font-size:.95rem}
+.modal .close{margin-left:auto;display:block;border:0;background:var(--brand-soft);color:var(--brand-dark);
+  width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:1rem}
+.modal-input{width:100%;padding:.7rem 1rem;border-radius:12px;border:1px solid var(--line);margin:.6rem 0}
+.modal-input:focus{outline:2px solid var(--brand)}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.6rem}
+  .feature-band{grid-template-columns:1fr}
+  .g3{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  .nav{
+    position:absolute;top:100%;left:0;right:0;margin:0;
+    background:#fff;border-bottom:1px solid var(--line);
+    display:none;padding:.6rem 4vw 1rem;box-shadow:0 14px 30px rgba(22,32,58,.1);
+  }
+  .nav.open{display:block}
+  .nav ul{flex-direction:column;gap:.1rem}
+  .nav a{padding:.65rem .8rem;border-radius:10px}
+  .g3,.g2{grid-template-columns:1fr}
+  .hero-stats{gap:.9rem}
+  .hero h1{font-size:clamp(1.5rem,6.4vw,2.1rem)}
+  .footer-grid{grid-template-columns:1fr}
+}
+@media (max-width:480px){
+  .btn{width:100%}
+  .hero-actions{gap:.6rem}
+  .float-btn{width:44px;height:44px;right:.8rem;bottom:1rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"18岁网页版免费电脑",
+  "url":"https://www.18sui-web-pc.example/",
+  "description":"18岁网页版免费电脑，浏览器里即可打开的免费网页版电脑体验入口，无需下载安装。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"18岁网页版免费电脑",
+    "url":"https://www.18sui-web-pc.example/"
+  }
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top">18岁网页版<span>免费电脑</span></a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#intro">平台简介</a></li>
+        <li><a href="#apps">免费应用</a></li>
+        <li><a href="#features">核心优势</a></li>
+        <li><a href="#news">动态资讯</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#talk">用户反馈</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">浏览器打开 · 免下载 · 免安装</span>
+        <h1><em>18岁网页版免费电脑</em>，把一台可用的电脑装进浏览器</h1>
+        <p class="lead">无需下载客户端，不用占用本地磁盘，打开网页就能进入属于你的云端桌面。18岁网页版免费电脑为新手准备了完整的操作引导与常用网页应用，注册后即可免费体验，随时切换设备继续使用。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#apps">立即进入免费体验</a>
+          <a class="btn btn-ghost" href="#intro">先看看怎么用</a>
+        </div>
+        <ul class="hero-stats">
+          <li><strong>0元</strong><span>免费体验入口</span></li>
+          <li><strong>6秒</strong><span>平均进入桌面</span></li>
+          <li><strong>12+</strong><span>内置网页应用</span></li>
+          <li><strong>3端</strong><span>电脑平板手机</span></li>
+        </ul>
+      </div>
+      <figure class="hero-visual">
+        <div class="bar"><i></i><i></i><i></i><em>18sui-web-pc · 在线桌面</em></div>
+        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=70" alt="用户在笔记本电脑浏览器中打开18岁网页版免费电脑的云桌面界面" width="900" height="600" loading="eager">
+      </figure>
+    </div>
+  </section>
+
+  <section id="intro">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">平台简介</span>
+        <h2>18岁网页版免费电脑是什么</h2>
+        <p>18岁网页版免费电脑是一套面向普通用户的网页化电脑体验方案。它把桌面环境、文件管理、在线文档与常用工具都搬到浏览器里，你只需要一个账号和一段网址，就能开始工作、学习和练习。</p>
+      </div>
+      <div class="grid g3">
+        <article class="card">
+          <div class="ico">云</div>
+          <h3>浏览器即入口</h3>
+          <p>不用下载体积庞大的安装包，也不用担心系统版本太低。18岁网页版免费电脑在主流浏览器中打开即可，登录后几秒完成环境加载，关机后进度自动保存。</p>
+        </article>
+        <article class="card">
+          <div class="ico">免</div>
+          <h3>真正免费体验</h3>
+          <p>基础桌面、在线文档、浏览器工具和每日免费时长全部开放。想深入体验更多功能时，再按需查看说明，不存在强制付费才能打开的限制。</p>
+        </article>
+        <article class="card">
+          <div class="ico">学</div>
+          <h3>新手也能上手</h3>
+          <p>从认识桌面图标、创建文件夹，到使用在线表格与云端笔记，页面内置分步骤引导，第一次接触网页版电脑的人也能从容完成。</p>
+        </article>
+        <article class="card">
+          <div class="ico">稳</div>
+          <h3>跨设备同步</h3>
+          <p>手机、平板、办公室电脑之间自由切换，文档与设置随账号同步。换一台设备登录，18岁网页版免费电脑里的内容依旧在原处。</p>
+        </article>
+        <article class="card">
+          <div class="ico">轻</div>
+          <h3>低配置可用</h3>
+          <p>本地只负责渲染画面，运算交给云端完成。老旧笔记本、上网本在校内机房也能流畅运行，减少硬件升级带来的额外支出。</p>
+        </article>
+        <article class="card">
+          <div class="ico">安</div>
+          <h3>数据隔离保存</h3>
+          <p>每位用户的桌面与文件独立存放，退出登录后自动锁定。公共设备上使用后一键清理本地缓存，避免个人信息残留。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="apps">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">免费应用</span>
+        <h2>桌面里能直接用的网页应用</h2>
+        <p>18岁网页版免费电脑内置了一批打开即用的网页应用，覆盖写作、表格、图片、笔记与学习场景。用下方搜索框或标签筛选，快速找到你需要的那一个。</p>
+      </div>
+
+      <div class="filters">
+        <div class="search-box">
+          <input type="search" id="appSearch" placeholder="搜索应用，如“表格”“笔记”" aria-label="搜索免费应用">
+          <button class="chip" id="clearSearch" type="button">清空</button>
+        </div>
+        <button class="chip" data-cat="all" aria-pressed="true" type="button">全部</button>
+        <button class="chip" data-cat="write" aria-pressed="false" type="button">写作</button>
+        <button class="chip" data-cat="data" aria-pressed="false" type="button">数据</button>
+        <button class="chip" data-cat="media" aria-pressed="false" type="button">图片</button>
+        <button class="chip" data-cat="study" aria-pressed="false" type="button">学习</button>
+      </div>
+
+      <p class="empty-hint" id="emptyHint">没有找到匹配的应用，换个关键词试试，例如“文档”或“表格”。</p>
+
+      <div class="grid g3" id="appGrid">
+        <article class="card app-card" data-cat="write" data-name="云端文档 写作 编辑器">
+          <div class="meta"><span class="badge">写作</span><span>免费开放</span></div>
+          <h3>云端文档</h3>
+          <p>在线写作、自动保存、多人协作。支持标题层级与字数统计，适合写方案、作业和长文。</p>
+          <div class="app-actions">
+            <button class="mini like" type="button" data-count="128">👍 有用 <span class="like-count">128</span></button>
+            <button class="mini fav" type="button" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+        <article class="card app-card" data-cat="data" data-name="在线表格 数据 统计">
+          <div class="meta"><span class="badge">数据</span><span>免费开放</span></div>
+          <h3>在线表格</h3>
+          <p>公式、筛选、图表一应俱全。录入班级成绩、家庭账本或项目进度，实时计算汇总结果。</p>
+          <div class="app-actions">
+            <button class="mini like" type="button" data-count="96">👍 有用 <span class="like-count">96</span></button>
+            <button class="mini fav" type="button" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+        <article class="card app-card" data-cat="media" data-name="图片处理 压缩 裁剪">
+          <div class="meta"><span class="badge">图片</span><span>免费开放</span></div>
+          <h3>图片处理台</h3>
+          <p>批量压缩、等比裁剪与格式转换，本地浏览器完成处理，图片不上传到陌生服务器。</p>
+          <div class="app-actions">
+            <button class="mini like" type="button" data-count="74">👍 有用 <span class="like-count">74</span></button>
+            <button class="mini fav" type="button" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+        <article class="card app-card" data-cat="study" data-name="云笔记 学习 错题">
+          <div class="meta"><span class="badge">学习</span><span>免费开放</span></div>
+          <h3>云笔记</h3>
+          <p>标签分类、全文搜索、双栏对照。整理课程重点与错题记录，复习时快速定位相关内容。</p>
+          <div class="app-actions">
+            <button class="mini like" type="button" data-count="152">👍 有用 <span class="like-count">152</span></button>
+            <button class="mini fav" type="button" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+        <article class="card app-card" data-cat="write" data-name="演示文稿 幻灯片 汇报">
+          <div class="meta"><span class="badge">写作</span><span>免费开放</span></div>
+          <h3>演示文稿</h3>
+          <p>拖拽排版、模板配色、在线播放。几分钟做出结构清晰的演示稿，支持分享只读链接。</p>
+          <div class="app-actions">
+            <button class="mini like" type="button" data-count="63">👍 有用 <span class="like-count">63</span></button>
+            <button class="mini fav" type="button" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+        <article class="card app-card" data-cat="data" data-name="待办清单 计划 时间管理">
+          <div class="meta"><span class="badge">数据</span><span>免费开放</span></div>
+          <h3>待办与日程</h3>
+          <p>按日期排布任务，轻重缓急一目了然。随手勾选完成项，回顾每天的时间分配情况。</p>
+          <div class="app-actions">
+            <button class="mini like" type="button" data-count="88">👍 有用 <span class="like-count">88</span></button>
+            <button class="mini fav" type="button" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="feature-band">
+        <div>
+          <h2>选择18岁网页版免费电脑的三个理由</h2>
+          <p>把“能不能打开”这件事交给浏览器，把“能不能用好”这件事交给引导。18岁网页版免费电脑希望新手第一次接触云桌面时，不迷路、不踩坑、不花钱。</p>
+          <ul>
+            <li>启动链路短：打开网址，登录，进入桌面，学习成本接近零。</li>
+            <li>功能组合全：写作、表格、图片、笔记四类常用工具集中在一处。</li>
+            <li>说明文档清：每个应用都配有一页操作要点，遇事不用四处搜索。</li>
+          </ul>
+        </div>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=70" alt="18岁网页版免费电脑在浏览器中运行多窗口工作界面的实拍场景" width="900" height="600" loading="lazy">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="use">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">使用流程</span>
+        <h2>四步开启你的网页版电脑</h2>
+        <p>不需要技术背景，按下面四步走一遍，你就能独立完成一次完整的网页版电脑使用体验。</p>
+      </div>
+      <div class="grid g2">
+        <article class="card">
+          <div class="ico">1</div>
+          <h3>打开浏览器并访问</h3>
+          <p>使用常见桌面或移动浏览器，粘贴网址进入首页。建议关闭多余的扩展插件，首页会按窗口尺寸自动适配横屏或竖屏布局。</p>
+        </article>
+        <article class="card">
+          <div class="ico">2</div>
+          <h3>注册或登录账号</h3>
+          <p>用手机号或邮箱完成注册，设置独立登录密码。登录后首页会显示你的免费时长、常用应用与最近打开的文档清单。</p>
+        </article>
+        <article class="card">
+          <div class="ico">3</div>
+          <h3>进入桌面并选择应用</h3>
+          <p>点击进入桌面，等待图标加载完成。双击桌面上的任意网页应用即可开始使用，首次使用会弹出简短的操作提示条。</p>
+        </article>
+        <article class="card">
+          <div class="ico">4</div>
+          <h3>保存内容并安全退出</h3>
+          <p>编辑内容会自动写入云端，右上角会提示保存状态。使用结束后从菜单选择退出登录，清空本地缓存，下次换设备登录继续编辑。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="news">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">动态资讯</span>
+        <h2>18岁网页版免费电脑近期动态</h2>
+        <p>平台上线的功能更新与使用建议，帮助你把网页版电脑用得更顺手。</p>
+      </div>
+      <ol class="timeline">
+        <li>
+          <time datetime="2026-11-28">2026年11月28日</time>
+          <h3>桌面加载速度再次优化</h3>
+          <p>针对校园网与移动网络环境调整了资源加载顺序，18岁网页版免费电脑的平均桌面进入时间从九秒缩短到六秒，弱网下的图标显示也更稳定。</p>
+        </li>
+        <li>
+          <time datetime="2026-11-12">2026年11月12日</time>
+          <h3>云笔记新增双栏对照模式</h3>
+          <p>阅读资料与记录要点可以并列显示，学习党整理错题时无需来回切换窗口。云笔记同时支持标签批量重命名，笔记分类更清晰。</p>
+        </li>
+        <li>
+          <time datetime="2026-10-30">2026年10月30日</time>
+          <h3>图片处理台支持批量压缩</h3>
+          <p>一次拖入多张图片即可完成压缩与尺寸统一，处理过程在浏览器本地进行。上传作业图片、整理素材图的步骤因此简化了一半以上。</p>
+        </li>
+        <li>
+          <time datetime="2026-10-08">2026年10月8日</time>
+          <h3>新增新手引导中心</h3>
+          <p>18岁网页版免费电脑把常见问题、快捷键说明与操作演示整合进引导中心，首次登录的用户可以直接按指引完成一轮完整体验。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">常见问题</span>
+        <h2>关于18岁网页版免费电脑的疑问</h2>
+        <p>整理自用户反馈最高频的几个问题，点击展开查看详细说明。</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">真的完全免费吗？<i>+</i></button>
+          <div class="faq-a"><p>18岁网页版免费电脑的基础桌面、在线文档、云笔记、图片处理台和每日免费使用时长均免费开放。超出基础时长的用量会在界面中提前提示，你可以按需要安排使用节奏，不会在毫无告知的情况下扣费。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">需要下载安装软件吗？<i>+</i></button>
+          <div class="faq-a"><p>不需要。整个使用过程在浏览器中完成，不用下载客户端，也不用管理员权限安装。换一台设备时只要浏览器能正常打开，登录账号就能继续使用原来的桌面与文档。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">老旧电脑能流畅使用吗？<i>+</i></button>
+          <div class="faq-a"><p>可以。运算主要在云端进行，本地只负责显示画面与接收操作指令。配置较低的笔记本、一体机与常见的校内机房电脑都可以正常运行，建议使用近三年内更新的浏览器版本。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">手机和平板也能用吗？<i>+</i></button>
+          <div class="faq-a"><p>支持。18岁网页版免费电脑对竖屏和横屏分别做了排版适配，手机端提供触控操作模式，页面上的按钮尺寸经过放大处理，便于点击。处理复杂表格时建议切换到横屏或平板。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">文档保存安全吗？<i>+</i></button>
+          <div class="faq-a"><p>编辑内容自动保存到你的账号空间，与其他用户相互隔离。为保护隐私，建议不要在公共设备上勾选浏览器的密码保存功能，离开前主动退出登录并清除本地缓存。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="talk">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">用户反馈</span>
+        <h2>他们在用18岁网页版免费电脑</h2>
+        <p>来自学生、自由职业者与家庭用户的真实使用感受，欢迎在下方留下你的体验。</p>
+      </div>
+      <div class="grid g3">
+        <article class="card">
+          <h3>“宿舍电脑太旧，终于不用折腾了”</h3>
+          <p>大二学生小林：打开网页就能写作业和整理表格，不用再为装软件发愁。<strong>18岁网页版免费电脑</strong>最让我省心的是打开速度，五分钟能解决的事不再拖成一下午。</p>
+        </article>
+        <article class="card">
+          <h3>“接单用图片压缩特别方便”</h3>
+          <p>自由设计师阿岚：客户发来的大图批量压一压就能交付，全程在浏览器里操作，不用反复安装工具。桌面上的待办清单也顺手，每天的任务一目了然。</p>
+        </article>
+        <article class="card">
+          <h3>“教孩子记录错题很好用”</h3>
+          <p>家长王女士：孩子用云笔记整理错题，标签分学科找起来很快。家里那台老笔记本不用报名网课也能陪孩子完成日常复习。</p>
+        </article>
+      </div>
+
+      <div style="margin-top:2rem">
+        <h3 style="font-size:1.1rem">写一条你的体验</h3>
+        <form class="comment-form" id="commentForm">
+          <input type="text" id="commentName" placeholder="你的称呼（选填）" maxlength="20">
+          <textarea id="commentText" placeholder="说说18岁网页版免费电脑帮你解决了什么问题…" maxlength="200" required></textarea>
+          <div>
+            <button class="btn btn-primary" type="submit">发布体验</button>
+          </div>
+        </form>
+        <ul class="comment-list" id="commentList">
+          <li>
+            <span class="who">陈同学</span><span class="when">2天前</span>
+            <p>在机房试用过，登录很快，桌面图标清楚，老师讲的操作一步就能跟上。</p>
+          </li>
+          <li>
+            <span class="who">小方</span><span class="when">5天前</span>
+            <p>手机也能进桌面，通勤路上改了两处笔记，回到电脑上已经同步好了。</p>
+          </li>
+        </ul>
+        <button class="mini comment-toggle" id="commentToggle" type="button" data-expanded="false">展开全部体验</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="cta">
+    <div class="wrap">
+      <div class="cta">
+        <span class="tag">免费开始</span>
+        <h2>现在打开浏览器，试试你的第一台网页版电脑</h2>
+        <p>18岁网页版免费电脑不设门槛。注册一个账号，选一个应用，开始你的第一次云桌面体验；觉得好用，再把链接分享给同学和朋友。</p>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="#apps">进入免费应用</a>
+          <button class="btn btn-ghost" id="copyLink" type="button">复制本页链接</button>
+          <button class="btn btn-ghost" id="shareBtn" type="button">分享给朋友</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>18岁网页版免费电脑</h3>
+        <p>浏览器里的免费电脑体验入口，免下载免安装，为新手提供清晰上手的云桌面与常用网页应用。</p>
+        <p>关键词：18岁网页版免费电脑 · 网页版电脑 · 免费云电脑</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#intro">平台简介</a></li>
+          <li><a href="#apps">免费应用</a></li>
+          <li><a href="#features">核心优势</a></li>
+          <li><a href="#news">动态资讯</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>使用提示</h3>
+        <ul>
+          <li><a href="#use">四步上手流程</a></li>
+          <li><a href="#talk">用户反馈</a></li>
+          <li><a href="#cta">免费开始</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="copy">© 2026 18岁网页版免费电脑 · 页面内容仅供产品介绍与使用参考</p>
+  </div>
+</footer>
+
+<button class="float-btn" id="toTop" aria-label="回到顶部" type="button">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="close" id="modalClose" type="button" aria-label="关闭弹窗">✕</button>
+    <h3 id="modalTitle">提示</h3>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 顶部进度条 */
+  var progress = document.getElementById('progress');
+  function updateProgress(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
+    progress.style.width = pct + '%';
+    var toTop = document.getElementById('toTop');
+    if (h.scrollTop > 400) { toTop.classList.add('show'); } else { toTop.classList.remove('show'); }
+  }
+  window.addEventListener('scroll', updateProgress, {passive:true});
+  updateProgress();
+
+  /* 回到顶部 */
+  document.getElementById('toTop').addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕ 收起' : '☰ 菜单';
+  });
+  mainNav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      if (window.innerWidth <= 768) {
+        mainNav.classList.remove('open');
+        navToggle.setAttribute('aria-expanded','false');
+        navToggle.textContent = '☰ 菜单';
+      }
+    });
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 应用搜索与分类筛选 */
+  var appGrid = document.getElementById('appGrid');
+  var cards = Array.prototype.slice.call(appGrid.querySelectorAll('.app-card'));
+  var searchInput = document.getElementById('appSearch');
+  var emptyHint = document.getElementById('emptyHint');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-cat]'));
+  var currentCat = 'all';
+
+  function applyFilter(){
+    var kw = searchInput.value.trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var name = (card.getAttribute('data-name') || '').toLowerCase();
+      var cat = card.getAttribute('data-cat');
+      var text = card.textContent.toLowerCase();
+      var matchKw = !kw || name.indexOf(kw) > -1 || text.indexOf(kw) > -1;
+      var matchCat = currentCat === 'all' || cat === currentCat;
+      var ok = matchKw && matchCat;
+      card.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    });
+    emptyHint.classList.toggle('show', shown === 0);
+  }
+
+  searchInput.addEventListener('input', applyFilter);
+  document.getElementById('clearSearch').addEventListener('click', function(){
+    searchInput.value = '';
+    currentCat = 'all';
+    chips.forEach(function(c){ c.setAttribute('aria-pressed', c.dataset.cat === 'all' ? 'true' : 'false'); });
+    applyFilter();
+    searchInput.focus();
+  });
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      currentCat = chip.dataset.cat;
+      chips.forEach(function(c){ c.setAttribute('aria-pressed', 'false'); });
+      chip.setAttribute('aria-pressed', 'true');
+      applyFilter();
+    });
+  });
+
+  /* 点赞 */
+  appGrid.querySelectorAll('.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var span = btn.querySelector('.like-count');
+      var base = parseInt(btn.getAttribute('data-count'), 10);
+      var liked = btn.classList.toggle('active');
+      var now = liked ? base + 1 : base;
+      span.textContent = now;
+      btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      btn.childNodes[0].nodeValue = liked ? '👍 已赞 ' : '👍 有用 ';
+    });
+  });
+
+  /* 收藏 */
+  appGrid.querySelectorAll('.fav').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.classList.toggle('active');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.textContent = on ? '★ 已收藏' : '☆ 收藏';
+      showToast(on ? '已加入收藏，方便下次快速找到' : '已取消收藏');
+    });
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* 评论展开 / 收起 */
+  var commentList = document.getElementById('commentList');
+  var commentToggle = document.getElementById('commentToggle');
+  commentToggle.addEventListener('click', function(){
+    var expanded = commentToggle.getAttribute('data-expanded') === 'true';
+    var items = commentList.querySelectorAll('li');
+    var extra = items.length > 2;
+    if (!extra) { showToast('目前只有这些体验，欢迎你来补充'); return; }
+    if (expanded) {
+      items.forEach(function(li, i){ if (i >= 2) li.style.display = 'none'; });
+      commentToggle.textContent = '展开全部体验';
+      commentToggle.setAttribute('data-expanded','false');
+    } else {
+      items.forEach(function(li){ li.style.display = ''; });
+      commentToggle.textContent = '收起体验';
+      commentToggle.setAttribute('data-expanded','true');
+    }
+  });
+  // 初始仅显示前两条
+  (function(){
+    var items = commentList.querySelectorAll('li');
+    items.forEach(function(li, i){ if (i >= 2) li.style.display = 'none'; });
+  })();
+
+  /* 新增评论 */
+  var commentForm = document.getElementById('commentForm');
+  commentForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('commentName').value.trim() || '匿名用户';
+    var text = document.getElementById('commentText').value.trim();
+    if (!text) { showToast('请先写下你的体验内容'); return; }
+    var li = document.createElement('li');
+    var who = document.createElement('span');
+    who.className = 'who'; who.textContent = name;
+    var when = document.createElement('span');
+    when.className = 'when'; when.textContent = '刚刚';
+    var p = document.createElement('p'); p.textContent = text;
+    li.appendChild(who); li.appendChild(when); li.appendChild(p);
+    commentList.insertBefore(li, commentList.firstChild);
+    document.getElementById('commentText').value = '';
+    showToast('体验已发布，感谢你的反馈');
+    var items = commentList.querySelectorAll('li');
+    var expanded = commentToggle.getAttribute('data-expanded') === 'true';
+    if (!expanded) {
+      items.forEach(function(item, i){ if (i >= 2) item.style.display = 'none'; });
+    }
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = window.location.href;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('本页链接已复制，可以发给朋友了');
+      }).catch(function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    } else {
+      showToast('当前浏览器不支持一键复制，请手动复制地址栏链接');
+    }
+  });
+
+  /* 分享提示 & 弹窗 */
+  var modalMask = document.getElementById('modalMask');
+  var modalTitle = document.getElementById('modalTitle');
+  var modalBody = document.getElementById('modalBody');
+  function openModal(title, html){
+    modalTitle.textContent = title;
+    modalBody.innerHTML = html;
+    modalMask.classList.add('show');
+  }
+  function closeModal(){ modalMask.classList.remove('show'); }
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  modalMask.addEventListener('click', function(e){
+    if (e.target === modalMask) closeModal();
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && modalMask.classList.contains('show')) closeModal();
+  });
+
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    var url = window.location.href;
+    openModal('分享给朋友', '<p>把下面这段文字连同链接一起发送，对方就能直接打开<strong>18岁网页版免费电脑</strong>体验页。</p>' +
+      '<input class="modal-input" id="shareText" readonly value="推荐一个免下载的网页版电脑：' + url + '">' +
+      '<button class="btn btn-primary" id="shareCopy" type="button">复制分享文案</button>');
+    var shareCopy = document.getElementById('shareCopy');
+    if (shareCopy) {
+      shareCopy.addEventListener('click', function(){
+        var input = document.getElementById('shareText');
+        input.select();
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(input.value);
+          } else {
+            document.execCommand('copy');
+          }
+          showToast('分享文案已复制');
+        } catch (err) {
+          showToast('请手动复制弹窗中的文字');
+        }
+      });
+    }
+  });
+})();
+</script>
+</body>
+</html>
