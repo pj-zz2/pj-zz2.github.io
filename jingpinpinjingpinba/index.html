@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>精品品精品_精品生活品质精选_高端精品指南</title>
+<meta name="description" content="精品品精品是专注于精品生活品质精选的品牌平台，提供高端精品推荐、品质生活指南与精品消费内容，帮助你发现值得拥有的精品好物。">
+<meta name="keywords" content="精品品精品,精品,品质精选,高端精品,精品生活">
+<link rel="canonical" href="https://www.jingpinpinjingpin.example/">
+<style>
+:root{
+  --brand:#1f6f63;
+  --brand-dark:#144d45;
+  --brand-soft:#e6f2f0;
+  --accent:#c1782b;
+  --accent-soft:#f7ecdd;
+  --ink:#1c2523;
+  --muted:#5b6b67;
+  --line:#dfe8e5;
+  --bg:#f7faf9;
+  --white:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(20,77,69,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,.55vw + 13px,17px);
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-dark);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+button{font:inherit;cursor:pointer}
+.container{width:min(1180px,92vw);margin-inline:auto}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;min-height:68px;flex-wrap:wrap}
+.logo{
+  font-size:1.15rem;font-weight:800;letter-spacing:.08em;
+  color:var(--brand-dark);white-space:nowrap;
+  display:flex;align-items:center;gap:.5rem;
+}
+.logo-mark{
+  width:30px;height:30px;border-radius:9px;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  display:grid;place-items:center;color:#fff;font-size:.78rem;letter-spacing:0
+}
+.nav{display:flex;gap:.2rem;margin-left:auto;flex-wrap:wrap}
+.nav a{
+  padding:.45rem .8rem;border-radius:999px;color:var(--muted);font-size:.92rem;
+  transition:background .2s,color .2s
+}
+.nav a:hover,.nav a:focus-visible{background:var(--brand-soft);color:var(--brand-dark);text-decoration:none}
+.menu-toggle{
+  display:none;margin-left:auto;border:1px solid var(--line);background:#fff;
+  border-radius:12px;padding:.4rem .7rem;color:var(--brand-dark);font-size:.9rem
+}
+@media (max-width:900px){
+  .menu-toggle{display:block}
+  .nav{
+    width:100%;flex-direction:column;gap:0;margin-left:0;
+    max-height:0;overflow:hidden;transition:max-height .32s ease
+  }
+  .nav.open{max-height:460px;padding-bottom:.6rem}
+  .nav a{width:100%;border-radius:10px;padding:.6rem .8rem}
+}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(120deg,var(--brand-dark),var(--brand) 55%,#2c8d7d);
+  color:#eaf6f3;
+  padding:clamp(2.4rem,5vw,4.4rem) 0;
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -55% 45%;height:120%;
+  background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.16),transparent 62%);
+  pointer-events:none
+}
+.hero-grid{display:grid;gap:2rem;grid-template-columns:1fr;align-items:center;position:relative;z-index:1}
+@media (min-width:900px){.hero-grid{grid-template-columns:1.06fr .94fr}}
+.eyebrow{
+  display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);
+  padding:.25rem .8rem;border-radius:999px;font-size:.82rem;letter-spacing:.1em
+}
+h1{font-size:clamp(1.7rem,4.2vw,2.7rem);line-height:1.3;margin:.9rem 0 .8rem;letter-spacing:.02em}
+.hero p{max-width:46ch;color:#d5ebe6;margin:0 0 1.4rem}
+.hero-actions{display:flex;gap:.7rem;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  padding:.7rem 1.35rem;border-radius:999px;border:1px solid transparent;
+  font-weight:600;font-size:.95rem;transition:transform .18s,box-shadow .18s,background .18s;
+  cursor:pointer
+}
+.btn-primary{background:#fff;color:var(--brand-dark)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.18);text-decoration:none}
+.btn-ghost{background:transparent;color:#eaf6f3;border-color:rgba(255,255,255,.45)}
+.btn-ghost:hover{background:rgba(255,255,255,.14);text-decoration:none}
+.hero-figure{border-radius:22px;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.25)}
+.hero-figure img{width:100%;aspect-ratio:4/3;object-fit:cover}
+
+/* sections */
+section{padding:clamp(2.4rem,5vw,4rem) 0}
+.section-head{max-width:62ch;margin-bottom:1.8rem}
+.section-head .kicker{color:var(--accent);font-weight:700;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase}
+h2{font-size:clamp(1.35rem,2.6vw,1.95rem);margin:.3rem 0 .7rem;line-height:1.35}
+h3{font-size:1.06rem;margin:0 0 .5rem}
+.lead{color:var(--muted);margin:0}
+.alt{background:var(--white)}
+
+/* intro stats */
+.stats{display:grid;gap:1rem;grid-template-columns:repeat(2,1fr)}
+@media (min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.1rem 1.2rem;box-shadow:0 4px 16px rgba(20,77,69,.05)
+}
+.stat b{display:block;font-size:1.6rem;color:var(--brand-dark);line-height:1.2}
+.stat span{font-size:.85rem;color:var(--muted)}
+
+/* filter */
+.toolbar{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-bottom:1.4rem}
+.search-box{
+  flex:1 1 240px;display:flex;align-items:center;gap:.5rem;
+  background:#fff;border:1px solid var(--line);border-radius:999px;padding:.35rem .4rem .35rem 1rem
+}
+.search-box input{border:0;outline:0;flex:1;padding:.35rem 0;font-size:.95rem;background:transparent;color:var(--ink)}
+.search-box button{
+  border:0;background:var(--brand);color:#fff;border-radius:999px;padding:.45rem 1rem;font-size:.88rem;font-weight:600
+}
+.search-box button:hover{background:var(--brand-dark)}
+.tags{display:flex;gap:.5rem;flex-wrap:wrap}
+.tag-btn{
+  border:1px solid var(--line);background:#fff;color:var(--muted);
+  border-radius:999px;padding:.35rem .95rem;font-size:.85rem;transition:all .2s
+}
+.tag-btn:hover{border-color:var(--brand);color:var(--brand-dark)}
+.tag-btn.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.filter-hint{font-size:.85rem;color:var(--muted);margin:.2rem 0 1rem;min-height:1.4em}
+
+.cards{display:grid;gap:1.3rem;grid-template-columns:1fr}
+@media (min-width:700px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1024px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#cfe2dd}
+.card-media{position:relative;overflow:hidden}
+.card-media img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .4s ease}
+.card:hover .card-media img{transform:scale(1.05)}
+.card-badge{
+  position:absolute;top:.7rem;left:.7rem;background:rgba(255,255,255,.94);
+  color:var(--brand-dark);font-size:.75rem;font-weight:700;padding:.2rem .6rem;border-radius:999px
+}
+.card-body{padding:1.05rem 1.15rem 1.2rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.card-body p{margin:0;color:var(--muted);font-size:.92rem}
+.card-meta{display:flex;align-items:center;gap:.6rem;margin-top:auto;padding-top:.6rem;border-top:1px dashed var(--line)}
+.like-btn,.fav-btn{
+  border:1px solid var(--line);background:#fff;color:var(--muted);
+  border-radius:999px;padding:.28rem .7rem;font-size:.82rem;display:inline-flex;align-items:center;gap:.3rem;transition:all .2s
+}
+.like-btn:hover,.fav-btn:hover{border-color:var(--brand);color:var(--brand-dark)}
+.like-btn.liked{background:var(--accent-soft);border-color:var(--accent);color:#8a5315}
+.fav-btn.saved{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-dark)}
+.card-meta .price{margin-left:auto;font-weight:700;color:var(--brand-dark);font-size:.9rem}
+
+/* editorial list */
+.split{display:grid;gap:2rem;grid-template-columns:1fr}
+@media (min-width:920px){.split{grid-template-columns:1.1fr .9fr;align-items:center}}
+.split img{border-radius:var(--radius);box-shadow:var(--shadow)}
+.article-list{display:grid;gap:1rem;margin-top:1.2rem}
+.article-item{
+  border-left:3px solid var(--brand-soft);padding:.15rem 0 .15rem 1rem;transition:border-color .2s
+}
+.article-item:hover{border-left-color:var(--accent)}
+.article-item time{font-size:.8rem;color:var(--accent);font-weight:700}
+.article-item p{margin:.2rem 0 0;color:var(--muted);font-size:.92rem}
+
+/* guide steps */
+.steps{display:grid;gap:1.1rem;grid-template-columns:1fr}
+@media (min-width:760px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1024px){.steps{grid-template-columns:repeat(4,1fr)}}
+.step{
+  background:linear-gradient(180deg,#fff,var(--brand-soft));
+  border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem
+}
+.step-num{
+  width:34px;height:34px;border-radius:10px;background:var(--brand);color:#fff;
+  display:grid;place-items:center;font-weight:700;margin-bottom:.7rem
+}
+.step p{margin:0;color:var(--muted);font-size:.92rem}
+
+/* faq */
+.faq{display:grid;gap:.8rem;max-width:900px}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:transparent;border:0;padding:1rem 1.1rem;
+  font-weight:600;color:var(--ink);display:flex;justify-content:space-between;gap:1rem;align-items:center
+}
+.faq-q:hover{background:var(--brand-soft)}
+.faq-q .icon{color:var(--brand);font-weight:700;transition:transform .25s}
+.faq-item.open .faq-q .icon{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;color:var(--muted);font-size:.93rem}
+.faq-item.open .faq-a{max-height:340px}
+.faq-a div{padding:0 1.1rem 1.05rem}
+
+/* cta band */
+.cta-band{
+  background:linear-gradient(120deg,var(--brand-dark),var(--brand));
+  color:#eaf6f3;border-radius:22px;padding:clamp(1.6rem,4vw,2.8rem);
+  display:grid;gap:1.2rem;align-items:center;grid-template-columns:1fr
+}
+@media (min-width:820px){.cta-band{grid-template-columns:1.15fr .85fr}}
+.cta-band h2{color:#fff;margin-top:0}
+.cta-band p{color:#cfe7e2;margin:0}
+.cta-form{display:flex;gap:.6rem;flex-wrap:wrap}
+.cta-form input{
+  flex:1 1 200px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);
+  color:#fff;border-radius:999px;padding:.7rem 1.1rem;font-size:.92rem
+}
+.cta-form input::placeholder{color:#c9e3dd}
+.cta-form input:focus{outline:3px solid var(--accent);background:rgba(255,255,255,.2)}
+
+/* footer */
+.site-footer{background:#123a35;color:#bcd9d4;padding:2.6rem 0 1.6rem;margin-top:clamp(2rem,5vw,3.4rem)}
+.footer-grid{display:grid;gap:1.8rem;grid-template-columns:1fr}
+@media (min-width:760px){.footer-grid{grid-template-columns:1.4fr 1fr 1fr}}
+.site-footer h4{color:#fff;margin:0 0 .7rem;font-size:.98rem}
+.site-footer a{color:#bcd9d4;font-size:.9rem;line-height:2}
+.site-footer a:hover{color:#fff}
+.site-footer p{font-size:.9rem;color:#9dc2bc;margin:.3rem 0}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:1.8rem;padding-top:1rem;font-size:.82rem;color:#8fb3ae;display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between}
+
+/* back to top & toast */
+#toTop{
+  position:fixed;right:1.2rem;bottom:1.2rem;z-index:80;
+  width:46px;height:46px;border-radius:50%;border:0;
+  background:var(--brand);color:#fff;font-size:1.1rem;font-weight:700;
+  box-shadow:0 8px 22px rgba(20,77,69,.35);
+  opacity:0;visibility:hidden;transform:translateY(10px);transition:all .25s
+}
+#toTop.show{opacity:1;visibility:visible;transform:translateY(0)}
+#toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:#123a35;color:#eaf6f3;padding:.6rem 1.2rem;border-radius:999px;
+  font-size:.88rem;opacity:0;pointer-events:none;transition:all .28s;z-index:90
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.hidden{display:none !important}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <a class="logo" href="#top"><span class="logo-mark">精</span>精品品精品</a>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <a href="#about">品牌理念</a>
+      <a href="#selection">精品精选</a>
+      <a href="#insight">品质洞察</a>
+      <a href="#guide">选购指南</a>
+      <a href="#faq">常见问题</a>
+      <a href="#subscribe">联系预约</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">品质生活 · 内容平台</span>
+        <h1 id="hero-title">精品品精品：把每一件精品，选到经得起时间检验</h1>
+        <p>精品品精品以精品为核心，围绕材质、工艺、使用体验与长期价值建立评估标准。我们不做堆砌式推荐，而是用可验证的细节，帮你在纷繁选择中认出真正值得拥有的精品。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#selection">查看精品榜单</a>
+          <a class="btn btn-ghost" href="#guide">了解选购方法</a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=1200&q=70" alt="精品品精品推荐的简约精品器物摆放在木质台面上" width="1200" height="900" loading="eager">
+      </figure>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="about-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">品牌理念</span>
+        <h2 id="about-title">我们如何定义“精品”</h2>
+        <p class="lead">在精品品精品的语境里，精品不是一个价格标签，而是一套可被检验的标准：材料来源是否清晰、工艺是否稳定、设计是否服务于日常使用、售后是否可持续。以下四个维度，构成了我们筛选精品的底层逻辑。</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>4</b><span>精品评估维度</span></div>
+        <div class="stat"><b>120+</b><span>年度入库品项评测</span></div>
+        <div class="stat"><b>18</b><span>合作工艺检测机构</span></div>
+        <div class="stat"><b>96%</b><span>读者复购推荐意愿</span></div>
+      </div>
+      <div class="steps" style="margin-top:1.6rem">
+        <div class="step">
+          <div class="step-num">01</div>
+          <h3>材质透明</h3>
+          <p>精品首先体现在材料上。我们要求供应商提供材质说明与检测记录，避免以模糊概念替代真实成分，让耐用性与安全性都有据可查。</p>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <h3>工艺稳定</h3>
+          <p>单件样品好看并不难，难的是批量一致。精品品精品更看重公差控制、接缝处理与表面工艺的持续性，这决定了使用几年后的样子。</p>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <h3>日常好用</h3>
+          <p>精品的价值在使用中被放大。我们关注重量、握感、清洁难度与收纳效率，这些细节往往比外观更能决定一件物品的去留。</p>
+        </div>
+        <div class="step">
+          <div class="step-num">04</div>
+          <h3>长期可续</h3>
+          <p>是否有可替换部件、是否提供维护建议、售后响应是否清晰，是判断精品能否陪伴更久的关键，也是我们给出推荐的重要依据。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="selection" class="alt" aria-labelledby="selection-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">精品精选</span>
+        <h2 id="selection-title">本期精品品精品推荐清单</h2>
+        <p class="lead">下面这些品项来自近一年的实测评测与用户长期反馈。你可以用标签筛选分类，也可以直接搜索名称或关键词，快速找到符合你需求的精品。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <label for="searchInput" class="hidden">搜索精品</label>
+          <input id="searchInput" type="search" placeholder="搜索精品名称或品类，如“羊绒”“皮具”" autocomplete="off">
+          <button type="button" id="searchBtn">搜索</button>
+        </div>
+        <div class="tags" role="group" aria-label="精品分类筛选">
+          <button class="tag-btn active" data-filter="all">全部</button>
+          <button class="tag-btn" data-filter="家居">家居</button>
+          <button class="tag-btn" data-filter="皮具">皮具</button>
+          <button class="tag-btn" data-filter="穿戴">穿戴</button>
+          <button class="tag-btn" data-filter="器皿">器皿</button>
+        </div>
+      </div>
+      <p class="filter-hint" id="filterHint" aria-live="polite"></p>
+
+      <div class="cards" id="cardGrid">
+        <article class="card" data-cat="家居" data-keywords="实木餐桌 家居 木材 精品">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=70" alt="精品品精品推荐的实木餐桌，桌面纹理清晰可见" width="900" height="560" loading="lazy">
+            <span class="card-badge">家居精品</span>
+          </div>
+          <div class="card-body">
+            <h3>白蜡木实木餐桌</h3>
+            <p>木料干燥周期充足，边角倒圆处理，日常擦拭即可维持状态。适合长期固定使用的家庭空间。</p>
+            <div class="card-meta">
+              <button class="like-btn" type="button" data-likes="126">♥ <span>126</span></button>
+              <button class="fav-btn" type="button">☆ 收藏</button>
+              <span class="price">¥4,800 起</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="皮具" data-keywords="植鞣皮 通勤包 皮具 精品">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=70" alt="精品品精品推荐的植鞣皮通勤包，边油与缝线细节" width="900" height="560" loading="lazy">
+            <span class="card-badge">皮具精品</span>
+          </div>
+          <div class="card-body">
+            <h3>植鞣皮通勤手提包</h3>
+            <p>皮面会随使用形成自然色泽变化，内衬分区明确，能放下 14 英寸笔记本与日常随身物。</p>
+            <div class="card-meta">
+              <button class="like-btn" type="button" data-likes="98">♥ <span>98</span></button>
+              <button class="fav-btn" type="button">☆ 收藏</button>
+              <span class="price">¥2,260 起</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="穿戴" data-keywords="羊绒 针织衫 穿戴 精品">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=70" alt="精品品精品推荐的羊绒针织衫，平铺展示织物密度" width="900" height="560" loading="lazy">
+            <span class="card-badge">穿戴精品</span>
+          </div>
+          <div class="card-body">
+            <h3>细支羊绒针织衫</h3>
+            <p>纤维细度与捻度控制均衡，贴肤不刺痒，克重适中，适合换季单穿或作为内搭层次。</p>
+            <div class="card-meta">
+              <button class="like-btn" type="button" data-likes="204">♥ <span>204</span></button>
+              <button class="fav-btn" type="button">☆ 收藏</button>
+              <span class="price">¥1,580 起</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="器皿" data-keywords="陶瓷 手作 器皿 茶杯 精品">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=900&q=70" alt="精品品精品推荐的手作陶瓷茶杯，釉面光泽柔和" width="900" height="560" loading="lazy">
+            <span class="card-badge">器皿精品</span>
+          </div>
+          <div class="card-body">
+            <h3>手作陶瓷茶杯</h3>
+            <p>胎体厚度均匀，口沿打磨平滑，釉色呈自然过渡。每件器形略有差异，属于工艺本身的痕迹。</p>
+            <div class="card-meta">
+              <button class="like-btn" type="button" data-likes="73">♥ <span>73</span></button>
+              <button class="fav-btn" type="button">☆ 收藏</button>
+              <span class="price">¥320 起</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="家居" data-keywords="床品 亚麻 家居 精品">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=900&q=70" alt="精品品精品推荐的水洗亚麻床品套装，铺陈自然褶皱" width="900" height="560" loading="lazy">
+            <span class="card-badge">家居精品</span>
+          </div>
+          <div class="card-body">
+            <h3>水洗亚麻床品套装</h3>
+            <p>水洗工艺让面料柔软亲肤，透气排湿表现良好，越洗越顺，适合四季更替使用。</p>
+            <div class="card-meta">
+              <button class="like-btn" type="button" data-likes="141">♥ <span>141</span></button>
+              <button class="fav-btn" type="button">☆ 收藏</button>
+              <span class="price">¥1,290 起</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="穿戴" data-keywords="腕表 机械 穿戴 精品">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=900&q=70" alt="精品品精品推荐的机械腕表，表盘与表带细节清晰" width="900" height="560" loading="lazy">
+            <span class="card-badge">穿戴精品</span>
+          </div>
+          <div class="card-body">
+            <h3>简约机械腕表</h3>
+            <p>表壳线条克制，读时清晰，表带支持快拆更换。机芯走时稳定，适合通勤与正式场合切换。</p>
+            <div class="card-meta">
+              <button class="like-btn" type="button" data-likes="88">♥ <span>88</span></button>
+              <button class="fav-btn" type="button">☆ 收藏</button>
+              <span class="price">¥3,980 起</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="insight" aria-labelledby="insight-title">
+    <div class="container">
+      <div class="split">
+        <div>
+          <span class="kicker" style="color:var(--accent);font-weight:700;font-size:.85rem;letter-spacing:.14em">品质洞察</span>
+          <h2 id="insight-title">为什么“精品”正在回到细节竞争</h2>
+          <p class="lead">当信息越来越透明，消费者对精品的判断也从品牌名称转向具体参数与真实体验。精品品精品在近期调研中发现，关注材质说明、维修政策与长期使用成本的人群比例持续上升，这正是精品消费走向成熟的信号。</p>
+          <div class="article-list">
+            <div class="article-item">
+              <time datetime="2026-11-18">2026-11-18</time>
+              <h3>从“买新”到“用久”：精品的耐用品逻辑</h3>
+              <p>可替换部件与维护服务正在成为新的购买理由。当一件物品能被修、被养、被继续使用，它的价值曲线就被拉长了。</p>
+            </div>
+            <div class="article-item">
+              <time datetime="2026-10-29">2026-10-29</time>
+              <h3>材料标注正在变得更具体</h3>
+              <p>从“高级面料”到“纤维含量与处理工艺”，说明文字越具体，越有助于消费者做出判断，也越能减少售后纠纷。</p>
+            </div>
+            <div class="article-item">
+              <time datetime="2026-10-06">2026-10-06</time>
+              <h3>精品的价格，究竟包含了什么</h3>
+              <p>研发与打样、检测与认证、售后与备件储备，这些隐形成本决定了精品与普通品的差距，也是我们评估时的加分项。</p>
+            </div>
+          </div>
+        </div>
+        <figure style="margin:0">
+          <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1000&q=70" alt="精品品精品精品陈列空间，展示工艺与材料细节" width="1000" height="700" loading="lazy">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="guide" class="alt" aria-labelledby="guide-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">选购指南</span>
+        <h2 id="guide-title">四步判断一件精品值不值得买</h2>
+        <p class="lead">把选购过程拆成可执行的动作，能显著降低决策成本。下面这套方法适用于家居、皮具、穿戴与器皿等大部分精品品类，也可以作为你与商家沟通时的提问清单。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>先看材料说明</h3>
+          <p>确认成分、产地与处理工艺是否写明。含糊的形容词要追问，具体的数据才可比较。</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>再查工艺细节</h3>
+          <p>看接缝、边角、五金与表面处理。细节的一致性，往往比宣传图更能说明生产水平。</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>模拟日常使用</h3>
+          <p>设想清洗、收纳、携带与摆放场景。能融入日常的精品，才不会被闲置在角落。</p>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <h3>问清售后与维护</h3>
+          <p>是否提供备件、维修与保养建议，响应时效如何。清晰的政策是长期使用的保障。</p>
+        </div>
+      </div>
+      <p style="margin-top:1.6rem;color:var(--muted)">精品品精品建议：购买前记录下你的核心使用场景，再对照清单逐项确认。若某件物品在三项以上判断中表现模糊，不妨先放一放，等待更确定的选择。</p>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">常见问题</span>
+        <h2 id="faq-title">关于精品品精品的问答</h2>
+        <p class="lead">这里汇总了读者最常提出的问题，点击问题即可展开查看详细说明。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">精品品精品的推荐是否接受品牌合作？<span class="icon">＋</span></button>
+          <div class="faq-a"><div>我们接受品牌提供样品评测，但评测结论不受合作影响。不符合标准的品项不会进入推荐清单，这一点在长期执行中保持稳定。</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">如何判断一件物品是否属于精品？<span class="icon">＋</span></button>
+          <div class="faq-a"><div>可从材质透明度、工艺稳定性、日常实用性与长期可维护性四个维度判断。四项中至少三项表现清晰，才更有理由被称为精品。</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">榜单价格会随时间变化吗？<span class="icon">＋</span></button>
+          <div class="faq-a"><div>会。页面展示为参考起步价，实际价格以品牌官方渠道为准。我们会在季度更新时同步调整价格区间与推荐理由。</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">可以推荐给我具体的单品吗？<span class="icon">＋</span></button>
+          <div class="faq-a"><div>可以。请在下方预约表单中留下你的使用场景与预算范围，我们会结合品类特点给出更贴合的建议，并说明选择理由。</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="subscribe" class="alt" aria-labelledby="subscribe-title">
+    <div class="container">
+      <div class="cta-band">
+        <div>
+          <h2 id="subscribe-title">订阅精品品精品，获取月度精选与选购建议</h2>
+          <p>每月一期，包含新品评测结论、工艺解析与维护技巧。我们只发送对品质判断有帮助的内容，不做频繁打扰。</p>
+        </div>
+        <form class="cta-form" id="ctaForm" novalidate>
+          <label for="emailInput" class="hidden">电子邮箱</label>
+          <input id="emailInput" type="email" placeholder="请输入你的邮箱地址" autocomplete="email">
+          <button class="btn btn-primary" type="submit">立即订阅</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>精品品精品</h4>
+        <p>精品品精品是一个聚焦品质精选的内容平台，通过材料、工艺与长期使用价值，为读者筛选值得拥有的精品。</p>
+        <p>收录品类：家居 · 皮具 · 穿戴 · 器皿</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <a href="#about">品牌理念</a><br>
+        <a href="#selection">精品精选</a><br>
+        <a href="#insight">品质洞察</a><br>
+        <a href="#guide">选购指南</a>
+      </div>
+      <div>
+        <h4>帮助与说明</h4>
+        <a href="#faq">常见问题</a><br>
+        <a href="#subscribe">订阅内容</a><br>
+        <a href="#top">回到页面顶部</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 精品品精品 · 品质精选</span>
+      <span>内容更新日期：2026-12-03</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"Brand",
+      "name":"精品品精品",
+      "description":"精品品精品是聚焦品质精选的品牌平台，提供高端精品推荐与选购指南。",
+      "keywords":"精品品精品,精品,品质精选,高端精品"
+    },
+    {
+      "@type":"WebSite",
+      "name":"精品品精品",
+      "url":"https://www.jingpinpinjingpin.example/",
+      "inLanguage":"zh-CN",
+      "description":"精品品精品提供品质精选推荐、精品选购指南与常见问题解答。"
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  // mobile nav
+  var toggle=document.getElementById('menuToggle');
+  var nav=document.getElementById('mainNav');
+  toggle.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded',open?'true':'false');
+    toggle.textContent=open?'✕ 关闭':'☰ 菜单';
+  });
+  nav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'&&window.innerWidth<=900){
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+      toggle.textContent='☰ 菜单';
+    }
+  });
+
+  // toast
+  var toast=document.getElementById('toast');
+  var toastTimer=null;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},2200);
+  }
+
+  // back to top
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>420){toTop.classList.add('show');}else{toTop.classList.remove('show');}
+  });
+  toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+
+  // filter + search
+  var cards=Array.prototype.slice.call(document.querySelectorAll('#cardGrid .card'));
+  var hint=document.getElementById('filterHint');
+  var searchInput=document.getElementById('searchInput');
+  var currentCat='all';
+
+  function applyFilter(){
+    var q=(searchInput.value||'').trim().toLowerCase();
+    var visible=0;
+    cards.forEach(function(card){
+      var cat=card.getAttribute('data-cat');
+      var kw=(card.getAttribute('data-keywords')+' '+card.textContent).toLowerCase();
+      var okCat=(currentCat==='all'||cat===currentCat);
+      var okQ=(!q||kw.indexOf(q)>-1);
+      var show=okCat&&okQ;
+      card.classList.toggle('hidden',!show);
+      if(show)visible++;
+    });
+    if(q||currentCat!=='all'){
+      hint.textContent=visible>0?('已为你筛选出 '+visible+' 件精品。'):'没有找到匹配的精品，请尝试其他关键词。';
+    }else{
+      hint.textContent='';
+    }
+  }
+
+  document.querySelectorAll('.tag-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      document.querySelectorAll('.tag-btn').forEach(function(b){b.classList.remove('active');});
+      btn.classList.add('active');
+      currentCat=btn.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  document.getElementById('searchBtn').addEventListener('click',applyFilter);
+  searchInput.addEventListener('input',applyFilter);
+  searchInput.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();applyFilter();}});
+
+  // like & favorite
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var base=parseInt(btn.getAttribute('data-likes'),10)||0;
+      var span=btn.querySelector('span');
+      var on=btn.classList.toggle('liked');
+      span.textContent=on?base+1:base;
+      if(on){showToast('感谢你的点赞，为这件精品加一分。');}
+    });
+  });
+  document.querySelectorAll('.fav-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var on=btn.classList.toggle('saved');
+      btn.textContent=on?'★ 已收藏':'☆ 收藏';
+      showToast(on?'已加入你的精品收藏夹。':'已取消收藏。');
+    });
+  });
+
+  // faq accordion
+  document.querySelectorAll('#faqList .faq-item').forEach(function(item){
+    var q=item.querySelector('.faq-q');
+    q.addEventListener('click',function(){
+      var open=item.classList.toggle('open');
+      q.setAttribute('aria-expanded',open?'true':'false');
+    });
+  });
+
+  // subscribe form
+  document.getElementById('ctaForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var input=document.getElementById('emailInput');
+    var val=input.value.trim();
+    if(!val||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)){
+      showToast('请输入有效的邮箱地址。');
+      input.focus();
+      return;
+    }
+    showToast('订阅成功，下月精选将发送至你的邮箱。');
+    input.value='';
+  });
+
+  // copy link hint on footer? add subtle copy interaction to logo
+  document.querySelector('.logo').addEventListener('dblclick',function(e){
+    e.preventDefault();
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(location.href).then(function(){showToast('页面链接已复制。');});
+    }else{showToast('当前浏览器不支持自动复制。');}
+  });
+})();
+</script>
+</body>
+</html>
